@@ -1,0 +1,218 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{A Modular Multi-Project CI/CD/CT Framework for Automated Model Lifecycle Management and Drift-Resilient Cloud Deployment}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Sayali Belhe}
+\IEEEauthorblockA{\textit{CSE (AI \& ML)} \\
+\textit{Vishwakarma Institute of Technology}\\
+Pune, India \\
+sayali.belhe@vit.edu}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Shreyas Sovani}
+\IEEEauthorblockA{\textit{CSE (AI \& ML)} \\
+\textit{Vishwakarma Institute of Technology}\\
+Pune, India \\
+shreyas.sovani242@vit.edu}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Shashwat Upadhyay}
+\IEEEauthorblockA{\textit{CSE (AI \& ML)} \\
+\textit{Vishwakarma Institute of Technology}\\
+Pune, India \\
+shashwat.upadhyay24@vit.edu}
+\and
+\IEEEauthorblockN{4\textsuperscript{th} Riggved Wankhade}
+\IEEEauthorblockA{\textit{CSE (AI \& ML)} \\
+\textit{Vishwakarma Institute of Technology}\\
+Pune, India \\
+riggved.wankhade24@vit.edu}
+\and
+\IEEEauthorblockN{5\textsuperscript{th} Prathmesh Toke}
+\IEEEauthorblockA{\textit{CSE (AI \& ML)} \\
+\textit{Vishwakarma Institute of Technology}\\
+Pune, India \\
+prathmesh.toke24@vit.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Most student and small-team machine learning (ML) pipelines are wired for a single CSV file and a single training script. Moving to a second dataset usually means copying folders, rewriting validation checks, and manually tracking which model binary matches which training snapshot. We built CloudMLOps Studio to handle multiple ML projects from one containerized CI/CD/CT control plane. Users can switch between pre-loaded projects or register a new project through a REST endpoint without changing pipeline code. Every dataset snapshot receives a SHA-256 hash stored alongside Data Version Control (DVC) metadata, and every trained bundle is logged in MLflow and indexed in a central JSON registry with one-click rollback. At serving time, the API supports two modes: Dynamic Output routes each request to a single selected estimator, while Ensemble Output runs all four base estimators and reports the VotingEnsemble prediction with a 95\% confidence interval. A drift worker monitors incoming traffic using the Two-Sample Kolmogorov-Smirnov (KS) test and Population Stability Index (PSI), triggering retraining and thread-safe model hot-reloading whenever feature distributions shift. Across four test domains deployed over six Docker containers behind Nginx, the system achieved validation $R^2$ values from $0.8796$ to $0.9860$ and passed all 13 automated pytest checks in $4.50$\,s.
+\end{abstract}
+
+\begin{IEEEkeywords}
+MLOps, CI/CD/CT, Centralized Model Registry, Data Versioning, Concept Drift, Blue-Green Deployment, Microservices, Ensemble Learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+Running a machine learning model inside a Jupyter notebook is straightforward. Keeping that same model accurate and available as a cloud API is much harder. Sculley et al. \cite{b1} showed that the actual learning code occupies only a small slice of a live ML application. Most engineering time goes into data checks, artifact storage, dependency packaging, and post-deployment monitoring \cite{b3}. When these surrounding pieces are glued together manually, small changes in input data or library versions can break predictions without raising obvious software errors.
+
+Standard software teams rely on Continuous Integration (CI) and Continuous Deployment (CD) to run automated tests and ship container images with zero downtime \cite{b22}. ML services need an extra step because model quality depends on live data as much as source code. If customer demand, pricing scales, or sensor readings shift after launch, the deployed model faces covariate shift and concept drift \cite{b11,b12}. Leaving a stale model online degrades accuracy quietly. To recover automatically, production ML pipelines add Continuous Training (CT) \cite{b5,b6}. A CT loop checks incoming payloads against reference statistics, merges fresh batches when drift crosses a set limit, validates the retrained artifact, and swaps it into memory without dropping active calls.
+
+While building cloud ML projects in an academic setting, we ran into two practical bottlenecks. First, almost every reference pipeline hardcodes column names, min/max bounds, and preprocessing math for one dataset. Starting a second project forces developers to clone the repository and maintain separate registries and drift scripts. Second, inference APIs normally expose only one fixed model. In practice, low-latency endpoints often prefer a simple linear predictor, whereas risk-sensitive estimates benefit from combining multiple models and checking how closely they agree \cite{b17}.
+
+We designed CloudMLOps Studio around these constraints using lightweight microservices \cite{b19,b20,b21} and four standard scikit-learn estimators \cite{b15,b16,b18}. Instead of hiding logic inside complex custom networks, the pipeline keeps every stage transparent and inspectable from a web control plane. Our implementation focuses on four parts:
+\begin{enumerate}
+    \item \textbf{Multi-Project Initialization and Cleanup:} Three starter domains (\texttt{house\_price}, \texttt{student\_score}, \texttt{cloud\_cost}) ship out of the box, and users can initialize new tabular projects via \texttt{POST /projects/init} or remove unused ones via \texttt{DELETE /projects/\{project\_id\}}.
+    \item \textbf{Dataset Fingerprinting and Central Registry:} Training datasets are hashed with SHA-256 (\texttt{data-v1.0}, \texttt{data-v2.0}, \dots) alongside DVC \cite{b9}, and each promoted bundle is logged in MLflow \cite{b7} and \texttt{models/central\_registry.json} so any older version can be restored in one click.
+    \item \textbf{Dual-Mode Serving (Dynamic and Ensemble):} A single serialized bundle (\texttt{PlugAndPlayModelBundle}) serves either one dynamically chosen estimator or a four-model \texttt{VotingEnsemble} with spread and 95\% confidence bounds.
+    \item \textbf{Six-Container Deployment and Drift CT:} Separate Docker services \cite{b20} isolate the UI, Blue/Green serving slots, drift worker, MLflow server, and Nginx proxy, with KS/PSI drift checks triggering automated retraining.
+\end{enumerate}
+
+\section{Related Work}
+Early MLOps studies focused on defining what makes an ML service safe to ship. Breck et al. \cite{b2} introduced the ML Test Score, a 28-point checklist covering data integrity, model quality, infrastructure tests, and live monitoring. Kreuzberger et al. \cite{b3} later mapped these requirements into a modular reference architecture linking CI, CD, metadata stores, and automated retraining loops. Cloud providers published parallel maturity guidelines: Google Cloud \cite{b5} and Microsoft Azure \cite{b6} both separate ad-hoc manual training (Level 0) from automated pipeline execution (Level 1) and drift-triggered CI/CD/CT automation (Level 2).
+
+At the tooling layer, several open-source frameworks target individual stages of the workflow. TensorFlow Extended (TFX) \cite{b8} handles large-scale ingestion, validation, and serving, though it is tied closely to TensorFlow graphs. Breck et al. \cite{b10} showed how automated schema and range gates stop malformed records from corrupting model weights before training begins. For framework-independent experiment tracking, Zaharia et al. \cite{b7} introduced MLflow to log parameters, metrics, and stage transitions, and Alla and Adari \cite{b4} detailed practical MLflow deployments across cloud providers. On the data side, DVC \cite{b9} keeps heavy CSV and binary artifacts out of Git using hash-based remote storage. Even with these tools available, wiring DVC data hashes, MLflow runs, and multi-project REST serving together still requires substantial glue code.
+
+Detecting distribution shift after deployment has been studied widely in streaming and tabular ML. Gama et al. \cite{b11} and Lu et al. \cite{b12} categorized sudden, gradual, and recurring concept drift and reviewed window-based adaptation triggers. Rabanser et al. \cite{b13} benchmarked shift detectors empirically and found that non-parametric two-sample Kolmogorov-Smirnov (KS) tests remain reliable for spotting covariate shift across numerical columns. Alongside KS testing, credit-risk teams have long used the Population Stability Index (PSI) described by Siddiqi \cite{b14}, where values at or above $0.20$ signal a meaningful shift. Using KS $p$-values together with a PSI floor avoids triggering unnecessary retraining on tiny, practically harmless shifts in large batches.
+
+For tabular regression tasks, combining diverse base learners generally lowers variance compared to relying on a single tree or linear fit \cite{b17}. Breiman \cite{b15} formalized Random Forests through bootstrap aggregation of decorrelated trees, while Friedman \cite{b16} introduced Gradient Boosting via stagewise residual fitting. Scikit-learn \cite{b18} exposes both algorithms alongside ordinary least squares and CART trees under a consistent API, making it practical to bundle fast linear models and tree ensembles inside one serving object.
+
+On the systems side, modern cloud services break monolithic apps into independent microservices \cite{b19} packaged in Docker containers \cite{b20}. Following the Twelve-Factor App rules \cite{b21}, runtime settings are injected through environment variables rather than hardcoded paths. Humble and Farley \cite{b22} popularized Blue-Green deployment, where a standby container passes health checks before a reverse proxy shifts live traffic. Most existing MLOps demos implement only one or two of these ideas in isolation. Our work brings multi-project setup, SHA-256 data-to-model lineage, dual-mode Dynamic/Ensemble serving, and six-container Blue-Green orchestration together in one cohesive codebase.
+
+\section{System Architecture}
+CloudMLOps Studio is engineered around the 12-Factor App methodology \cite{b21}, separating declarative YAML defaults (\texttt{configs/config.yaml}) from runtime container environment variables (\texttt{DEPLOYMENT\_SLOT}, \texttt{ACTIVE\_PROJECT\_ID}, \texttt{MLFLOW\_TRACKING\_URI}, \texttt{PSI\_THRESHOLD}, \texttt{KS\_P\_VALUE\_THRESHOLD}).
+
+\subsection{Six-Container Microservice Topology}
+Following microservice isolation principles \cite{b19,b20}, the platform is decomposed into six Docker containers orchestrated via \texttt{docker-compose.yml}, detailed in Table~\ref{tab:containers}. Application images use a hardened two-stage \texttt{Dockerfile} based on \texttt{python:3.11-slim-bookworm} running as a non-root user (\texttt{appuser}) with native \texttt{/health/ready} container health checks. The complete execution and feedback loop is shown in Fig.~\ref{fig:arch}.
+
+\begin{table}[htbp]
+\caption{Containerized Microservice Topology}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Container Service} & \textbf{Port} & \textbf{Primary Responsibility} \\
+\midrule
+\texttt{mlops-control-plane} & 8000 & Web UI, Project Manager, Central Registry \\
+\texttt{mlops-serving-blue} & 8001 & CD Inference Node (Blue Slot) \\
+\texttt{mlops-serving-green} & 8002 & CD Inference Node (Green Slot) \\
+\texttt{mlops-drift-ct-worker} & 8003 & KS/PSI Drift Monitor \& CT Worker \\
+\texttt{mlops-mlflow-server} & 5000 & MLflow Tracking UI (\texttt{sqlite:///mlflow.db}) \\
+\texttt{mlops-nginx-gateway} & 8080 & Nginx Reverse Proxy \& Blue-Green LB \\
+\bottomrule
+\end{tabular}
+\label{tab:containers}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{fig1_architecture.png}}
+\caption{End-to-end CloudMLOps Studio CI/CD/CT microservice architecture and drift-triggered continuous training feedback loop.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Blue-Green Zero-Downtime Routing}
+Zero-downtime deployment \cite{b22} works at two levels. At the proxy layer, \texttt{mlops-nginx-gateway} forwards traffic to \texttt{mlops-serving-blue} as the primary upstream and keeps \texttt{mlops-serving-green} as a backup server in \texttt{nginx/nginx.conf}, switching automatically if HTTP 502, 503, or 504 errors occur. Inside the FastAPI process, \texttt{CloudModelManager} guards its active bundle dictionary with \texttt{threading.RLock}. When a retrained model finishes loading from disk, the reference swap happens inside the lock so in-flight predictions finish cleanly without interruption.
+
+\section{Methodology and Pipeline Implementation}
+
+\subsection{Multi-Project Setup and Dataset Versioning}
+Every project $p$ stores a \texttt{project\_config.json} file listing its input columns $\mathcal{F}_p$, allowed range $[l_j, u_j]$ per column, and target name $y_p$. Calling \texttt{POST /projects/init} creates an isolated folder at \texttt{projects/<project\_id>/}, builds baseline reference and production CSV files, and hashes the CSV bytes with SHA-256:
+\begin{equation}
+h(D) = \text{SHA256}(\text{CSV}_{\text{bytes}}(D))
+\end{equation}
+Whenever the hash changes, \texttt{record\_data\_version()} appends a new version tag (\texttt{data-v1.0}, \texttt{data-v2.0}, \dots) to \texttt{data\_versions.json} alongside DVC tracking in \texttt{dvc.yaml} \cite{b9}. Before fitting any estimator, \texttt{validate\_dataframe()} checks for missing columns, row counts below threshold, \texttt{NaN} or infinite entries, and values outside $[l_j, u_j]$ \cite{b10}. Unused projects can be deleted via \texttt{DELETE /projects/\{project\_id\}}.
+
+\subsection{Interpretable Models and Central Registry}
+During each CI or CT training run, \texttt{src/models/ensemble.py} fits four base scikit-learn regressors and combines them into a fifth ensemble model \cite{b15,b16,b17,b18}. \texttt{LinearRegression} uses a \texttt{StandardScaler} pipeline for fast linear predictions. \texttt{DecisionTree} fits a single CART tree capped at \texttt{max\_depth=6}. \texttt{RandomForest} averages 80 bagged trees (\texttt{max\_depth=8}) \cite{b15}, while \texttt{GradientBoosting} fits 80 sequential trees at \texttt{learning\_rate=0.08} and \texttt{max\_depth=4} \cite{b16}. Finally, \texttt{VotingEnsemble} combines all four base models using fixed weights $[1, 1, 2, 2]$ \cite{b17}.
+
+We split the data 80/20 for training and holdout validation, computing RMSE, MAE, $R^2$, and MAPE for all five runs and logging them to MLflow \cite{b7}. If the best candidate meets the promotion threshold ($R^2 \ge 0.70$), \texttt{train\_and\_promote()} writes a serialized \texttt{PlugAndPlayModelBundle} to \texttt{models/registry/<project\_id>\_v<N>.joblib} and records its metadata and dataset hash inside \texttt{models/central\_registry.json}. Any previous \texttt{Production} entry for that project is marked \texttt{Archived}, allowing instant rollback through \texttt{POST /registry/activate}.
+
+\subsection{Dual-Mode CD Model Serving}
+The CD inference endpoint (\texttt{POST /predict}) exposes two complementary serving modes through \texttt{PlugAndPlayModelBundle}:
+\begin{enumerate}
+    \item \textbf{Dynamic Output Mode (\texttt{serving\_mode="dynamic"}):} Routes inference to a single base model chosen by runtime policy: \texttt{best\_accuracy} (lowest validation RMSE), \texttt{fastest\_latency} (\texttt{LinearRegression}), or \texttt{interpretable\_tree} (\texttt{DecisionTree}).
+    \item \textbf{Ensemble Output Mode (\texttt{serving\_mode="ensemble"}):} Evaluates all four base estimators in parallel and outputs the weighted \texttt{VotingEnsemble} prediction $\hat{y}_{\text{ens}}$, empirical spread $\sigma$, 95\% confidence interval $[\hat{y}_{\text{ens}} - 1.96\sigma, \hat{y}_{\text{ens}} + 1.96\sigma]$, and inter-model agreement score:
+    \begin{equation}
+    \text{Agreement (\%)} = \max\left(0,\; 100 - \frac{\sigma}{\max(|\hat{y}_{\text{ens}}|, 10^{-3})} \times 100\right)
+    \end{equation}
+\end{enumerate}
+
+\subsection{Statistical Drift Detection and Automated CT}
+Production inference records are streamed to \texttt{logs/production\_telemetry.jsonl} and evaluated against the reference distribution $D_{\text{ref}}$ using two complementary drift tests \cite{b11,b12,b13,b14}: (1) the non-parametric Two-Sample Kolmogorov-Smirnov (KS) test ($\alpha = 0.01$) and (2) the Population Stability Index (PSI) across $B=10$ quantile bins:
+\begin{equation}
+\text{PSI} = \sum_{i=1}^{B} (p_i^{\text{cur}} - p_i^{\text{ref}}) \ln\left(\frac{p_i^{\text{cur}}}{p_i^{\text{ref}}}\right)
+\end{equation}
+A column is flagged when PSI reaches $0.20$ or when $p < 0.01$ alongside $\text{PSI} \ge 0.12$. Once 30\% or more of the project's input features drift, \texttt{trigger\_continuous\_training()} sends a GitHub Actions \texttt{repository\_dispatch} webhook (\texttt{data\_drift\_detected}), appends the new production batch to the training set, creates a fresh dataset version, retrains all five models, and hot-reloads the live API container.
+
+\subsection{Control Plane UI and Live Workflow DAG Viewer}
+The web interface (\texttt{app/static/index.html}) provides a clean light-mode dashboard featuring accessible native \texttt{<dialog>} modals, \texttt{popover="hint"} info toggletips, Prometheus \texttt{/metrics} integration, and an interactive Workflow DAG Viewer (\texttt{GET /workflow/graph}) rendering all six connected CI/CD/CT stages with per-stage durations and click-to-inspect telemetry.
+
+\section{Experimental Results and Verification}
+We evaluated CloudMLOps Studio across three pre-configured projects (\texttt{house\_price}, \texttt{student\_score}, \texttt{cloud\_cost}) and one dynamically initialized custom project (\texttt{car\_price}) using the end-to-end orchestration harness (\texttt{scripts/demo\_cloud\_pipeline.py}) and automated CI suite (\texttt{pytest -v}).
+
+\subsection{Multi-Project Training and Registry Promotion}
+Each project was bootstrapped from scratch and checked against the $R^2 \ge 0.70$ gate. As listed in Table~\ref{tab:training_results} and plotted in Fig.~\ref{fig:results}(a), validation $R^2$ ranged from $0.8796$ on \texttt{student\_score} up to $0.9860$ on \texttt{house\_price}, confirming that the shared training pipeline adapts cleanly across different feature ranges and target scales without manual retuning.
+
+\begin{table}[htbp]
+\caption{Multi-Project Training and Registry Promotion Results}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Project ID} & \textbf{Champion Model} & \textbf{Val. $R^2$} & \textbf{Data Version (SHA-256)} \\
+\midrule
+\texttt{house\_price} & \texttt{LinearRegression} & 0.9860 & \texttt{data-v4.0} (\texttt{a4636fad3956}) \\
+\texttt{student\_score} & \texttt{GradientBoosting} & 0.8796 & \texttt{data-v1.0} (\texttt{3cba82f18c6f}) \\
+\texttt{cloud\_cost} & \texttt{GradientBoosting} & 0.9227 & \texttt{data-v1.0} (\texttt{a755a975cbc2}) \\
+\texttt{car\_price} & \texttt{GradientBoosting} & 0.9230 & \texttt{data-v1.0} (\texttt{2b31efd7ce92}) \\
+\bottomrule
+\end{tabular}
+\label{tab:training_results}
+\end{center}
+\end{table}
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\columnwidth]{fig2_results.png}}
+\caption{Experimental evaluation: (a) multi-project validation $R^2$ scores against the $0.70$ quality gate and (b) dual-mode CD serving comparison on \texttt{house\_price}.}
+\label{fig:results}
+\end{figure}
+
+\subsection{Dual-Mode CD Serving Comparison}
+We tested both serving modes on a sample \texttt{house\_price} payload (\texttt{area\_sqft=2200}, \texttt{bedrooms=4}, \texttt{bathrooms=3}, \texttt{age\_years=8}, \texttt{distance\_city\_km=6.5}). Under Dynamic Output, the router picked \texttt{LinearRegression} ($R^2 = 0.9860$, $\text{RMSE} = 15.9659$) and returned $496.200$ (\$1,000 USD). Under Ensemble Output, the four base estimators produced $496.200$ (\texttt{LinearRegression}), $439.408$ (\texttt{DecisionTree}), $477.045$ (\texttt{RandomForest}), and $490.873$ (\texttt{GradientBoosting}), yielding a weighted \texttt{VotingEnsemble} estimate of $478.574$ (\$1,000 USD) with $95.36\%$ model agreement and a 95\% confidence range of $[435.086, 522.062]$, as shown in Fig.~\ref{fig:results}(b).
+
+\subsection{Drift-Triggered CT and Automated Test Suite}
+Injecting a shifted production batch ($n = 260$, drift intensity $1.35$) on \texttt{house\_price} produced a maximum PSI of $3.1503$, flagging all five features as drifted. The CT orchestrator automatically snapshotted \texttt{data-v5.0} (SHA-256: \texttt{389e0816534c}), retrained all five models, promoted \texttt{GradientBoosting} (\texttt{v5.0}, $R^2 = 0.9841$) into the Centralized Model Registry, and executed an atomic in-memory hot-reload with zero downtime. All 13 automated unit and integration tests covering data validation, custom project creation and deletion, dual-mode serving, drift detection, Central Registry rollback, and Prometheus \texttt{/metrics} scraping passed in $4.50$\,s.
+
+\section{Conclusion and Future Work}
+This paper presented CloudMLOps Studio, a plug-and-play multi-project CI/CD/CT platform unifying cryptographic SHA-256 dataset versioning, a Centralized Model Registry with zero-downtime rollback, dual-mode Dynamic and Ensemble CD serving, and KS/PSI-driven Continuous Training across six isolated Docker microservices. Experimental validation across four domains confirmed high predictive accuracy ($R^2$ up to $0.9860$), transparent uncertainty quantification, and resilient self-healing retraining under severe data drift. Future work will extend the architecture with Kubernetes Horizontal Pod Autoscaling (HPA), distributed PostgreSQL and S3 object backends, and online A/B shadow traffic routing.
+
+\begin{thebibliography}{00}
+\bibitem{b1} D. Sculley et al., ``Hidden technical debt in machine learning systems,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 28, pp. 2503--2511, 2015.
+\bibitem{b2} E. Breck, S. Cai, E. Nielsen, M. Salib, and D. Sculley, ``The ML test score: A rubric for ML production readiness and technical debt reduction,'' in \textit{Proc. IEEE Int. Conf. Big Data (Big Data)}, Boston, MA, USA, 2017, pp. 1123--1132.
+\bibitem{b3} D. Kreuzberger, N. K\"{u}hl, and S. Hirschl, ``Machine learning operations (MLOps): Overview, definition, and architecture,'' \textit{IEEE Access}, vol. 11, pp. 31866--31879, 2023.
+\bibitem{b4} S. Alla and S. K. Adari, \textit{Beginning MLOps with MLFlow: Deploy Models in AWS SageMaker, Google Cloud, and Microsoft Azure}. Berkeley, CA, USA: Apress, 2021.
+\bibitem{b5} Google Cloud, ``MLOps: Continuous delivery and automation pipelines in machine learning,'' Google Cloud Architecture Center, 2023.
+\bibitem{b6} Microsoft Azure, ``Machine learning operations (MLOps) maturity model,'' Microsoft Architecture Guide, 2022.
+\bibitem{b7} M. Zaharia et al., ``Accelerating the machine learning lifecycle with MLflow,'' \textit{IEEE Data Eng. Bull.}, vol. 41, no. 4, pp. 39--45, Dec. 2018.
+\bibitem{b8} D. Baylor et al., ``TFX: A TensorFlow-based production-scale machine learning platform,'' in \textit{Proc. 23rd ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining (KDD)}, Halifax, NS, Canada, 2017, pp. 1387--1395.
+\bibitem{b9} Iterative.ai, ``Data Version Control (DVC): Open-source version control system for machine learning projects,'' \url{https://dvc.org}, 2024.
+\bibitem{b10} E. Breck, N. Polyzotis, S. Roy, S. E. Whang, and M. Zinkevich, ``Data validation for machine learning,'' in \textit{Proc. 2nd SysML Conf.}, Palo Alto, CA, USA, 2019, pp. 334--347.
+\bibitem{b11} J. Gama, I. \v{Z}liobait\.{e}, A. Bifet, M. Pechenizkiy, and A. Bouchachia, ``A survey on concept drift adaptation,'' \textit{ACM Comput. Surv.}, vol. 46, no. 4, pp. 1--37, Apr. 2014.
+\bibitem{b12} J. Lu, A. Liu, F. Dong, F. Gu, J. Gama, and G. Zhang, ``Learning under concept drift: A review,'' \textit{IEEE Trans. Knowl. Data Eng.}, vol. 31, no. 12, pp. 2346--2363, Dec. 2019.
+\bibitem{b13} S. Rabanser, S. G\"{u}nnemann, and Z. C. Lipton, ``Failing loudly: An empirical study of methods for detecting dataset shift,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 32, pp. 1394--1406, 2019.
+\bibitem{b14} N. Siddiqi, \textit{Credit Risk Scorecards: Developing and Implementing Intelligent Credit Scoring}. Hoboken, NJ, USA: Wiley, 2006.
+\bibitem{b15} L. Breiman, ``Random forests,'' \textit{Mach. Learn.}, vol. 45, no. 1, pp. 5--32, Oct. 2001.
+\bibitem{b16} J. H. Friedman, ``Greedy function approximation: A gradient boosting machine,'' \textit{Ann. Stat.}, vol. 29, no. 5, pp. 1189--1232, Oct. 2001.
+\bibitem{b17} T. G. Dietterich, ``Ensemble methods in machine learning,'' in \textit{Proc. Int. Workshop Multiple Classifier Syst. (MCS)}, Cagliari, Italy, 2000, pp. 1--15.
+\bibitem{b18} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \textit{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, Oct. 2011.
+\bibitem{b19} S. Newman, \textit{Building Microservices: Designing Fine-Grained Systems}, 2nd ed. Sebastopol, CA, USA: O'Reilly Media, 2021.
+\bibitem{b20} D. Merkel, ``Docker: Lightweight Linux containers for consistent development and deployment,'' \textit{Linux J.}, vol. 2014, no. 239, Art. no. 2, Mar. 2014.
+\bibitem{b21} A. Wiggins, ``The Twelve-Factor App,'' \url{https://12factor.net}, 2017.
+\bibitem{b22} J. Humble and D. Farley, \textit{Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation}. Boston, MA, USA: Addison-Wesley, 2010.
+\end{thebibliography}
+
+\end{document}

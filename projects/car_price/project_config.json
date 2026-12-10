@@ -1,13 +1,13 @@
 {
   "project_id": "car_price",
-  "name": "Used Car Price Predictor",
-  "description": "Predict used car resale value from horsepower, mileage, age, and fuel efficiency.",
+  "name": "Used Car Resale Value Predictor",
+  "description": "Predict car price from horsepower, mileage, age, and fuel economy.",
   "domain": "Custom ML Project",
-  "target": "resale_price_k",
+  "target": "resale_price_usd_k",
   "target_unit": "$1,000 USD",
   "features": {
-    "engine_hp": {
-      "label": "Engine Hp",
+    "horsepower": {
+      "label": "Horsepower",
       "min": 0.0,
       "max": 1000.0,
       "default": 50.0,
@@ -26,8 +26,8 @@
       "drift_shift": -24.0,
       "weight": -2.2
     },
-    "car_age_years": {
-      "label": "Car Age Years",
+    "age_years": {
+      "label": "Age Years",
       "min": 0.0,
       "max": 1000.0,
       "default": 70.0,
@@ -36,8 +36,8 @@
       "drift_shift": -24.0,
       "weight": -2.6
     },
-    "fuel_efficiency_kmpl": {
-      "label": "Fuel Efficiency Kmpl",
+    "km_per_liter": {
+      "label": "Km Per Liter",
       "min": 0.0,
       "max": 1000.0,
       "default": 80.0,
@@ -49,5 +49,5 @@
   },
   "base_intercept": 25.0,
   "noise_std": 2.5,
-  "created_at_utc": "2026-11-17T19:29:56.193786+00:00"
+  "created_at_utc": "2026-12-10T10:40:42.933451+00:00"
 }

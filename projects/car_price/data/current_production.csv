@@ -1,4 +1,4 @@
-engine_hp,mileage_km_k,car_age_years,fuel_efficiency_kmpl,resale_price_k
+horsepower,mileage_km_k,age_years,km_per_liter,resale_price_usd_k
 37.61,52.8,75.22,73.73,1.0
 53.64,82.77,81.7,73.29,1.0
 49.04,53.95,74.88,98.9,97.66

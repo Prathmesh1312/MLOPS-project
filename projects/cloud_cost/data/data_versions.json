@@ -26,5 +26,89 @@
     "dvc_tracked": true,
     "storage_tier": "DVC Local Cache + Cloudflare R2",
     "created_at_utc": "2026-11-17T19:13:10.400425+00:00"
+  },
+  {
+    "data_version": "data-v2.0",
+    "version_number": 2,
+    "project_id": "cloud_cost",
+    "sha256_hash": "4bf27b411896ebf04520bee30ab4450ee6a53ec51954b03899911b39f01bdfaa",
+    "sha256_short": "4bf27b411896",
+    "row_count": 850,
+    "feature_count": 5,
+    "features": [
+      "active_users",
+      "cpu_utilization_pct",
+      "memory_gb",
+      "network_out_gb",
+      "storage_iops"
+    ],
+    "target": "daily_cost_usd",
+    "feature_means": {
+      "active_users": 1198.133,
+      "cpu_utilization_pct": 57.974,
+      "memory_gb": 31.712,
+      "network_out_gb": 114.423,
+      "storage_iops": 2244.827
+    },
+    "trigger_reason": "initial_dataset_version",
+    "dvc_tracked": true,
+    "storage_tier": "DVC Local Cache + Cloudflare R2",
+    "created_at_utc": "2026-11-17T21:42:18.414073+00:00"
+  },
+  {
+    "data_version": "data-v3.0",
+    "version_number": 3,
+    "project_id": "cloud_cost",
+    "sha256_hash": "55b58c56cd8989db75c1559e0aa0c2c58e3ee66cc99a006ceb5fa797e0703744",
+    "sha256_short": "55b58c56cd89",
+    "row_count": 850,
+    "feature_count": 5,
+    "features": [
+      "active_users",
+      "cpu_utilization_pct",
+      "memory_gb",
+      "network_out_gb",
+      "storage_iops"
+    ],
+    "target": "daily_cost_usd",
+    "feature_means": {
+      "active_users": 1432.454,
+      "cpu_utilization_pct": 64.934,
+      "memory_gb": 38.127,
+      "network_out_gb": 136.468,
+      "storage_iops": 2632.731
+    },
+    "trigger_reason": "initial_dataset_version",
+    "dvc_tracked": true,
+    "storage_tier": "DVC Local Cache + Cloudflare R2",
+    "created_at_utc": "2026-11-17T21:42:21.071568+00:00"
+  },
+  {
+    "data_version": "data-v4.0",
+    "version_number": 4,
+    "project_id": "cloud_cost",
+    "sha256_hash": "f49ce41b13dbbbfb31affbfda50c599d518adde35ef4e37e7b7a8aa23e6b2cad",
+    "sha256_short": "f49ce41b13db",
+    "row_count": 850,
+    "feature_count": 5,
+    "features": [
+      "active_users",
+      "cpu_utilization_pct",
+      "memory_gb",
+      "network_out_gb",
+      "storage_iops"
+    ],
+    "target": "daily_cost_usd",
+    "feature_means": {
+      "active_users": 1448.562,
+      "cpu_utilization_pct": 65.083,
+      "memory_gb": 38.316,
+      "network_out_gb": 137.208,
+      "storage_iops": 2631.742
+    },
+    "trigger_reason": "initial_dataset_version",
+    "dvc_tracked": true,
+    "storage_tier": "DVC Local Cache + Cloudflare R2",
+    "created_at_utc": "2026-11-17T21:42:22.548001+00:00"
   }
 ]

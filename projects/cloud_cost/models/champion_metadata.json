@@ -1,22 +1,22 @@
 {
-  "registry_id": "cloud_cost:v2.0",
+  "registry_id": "cloud_cost:v5.0",
   "project_id": "cloud_cost",
   "project_name": "Cloud Server Cost Estimator",
   "domain": "Cloud Computing FinOps",
-  "model_name": "GradientBoosting",
-  "dynamic_best_model": "GradientBoosting",
+  "model_name": "LinearRegression",
+  "dynamic_best_model": "LinearRegression",
   "ensemble_model": "VotingEnsemble",
   "registered_model_name": "cloud_cost_PlugAndPlayRegressor",
-  "version": "v2.0",
-  "version_number": 2,
+  "version": "v5.0",
+  "version_number": 5,
   "stage": "Production",
-  "mlflow_run_id": "ba4fbff1bdc249c6ab79c65c7b4740a6",
+  "mlflow_run_id": "9d4f6ce5c821456cb00bb148e21a3b03",
   "experiment_name": "PlugAndPlay-Cloud-MLOps-Registry-cloud_cost",
   "promoted": true,
   "trigger_reason": "initial_project_bootstrap",
-  "trained_at_utc": "2026-11-17T19:24:30.147858+00:00",
-  "train_samples": 640,
-  "test_samples": 160,
+  "trained_at_utc": "2026-12-10T10:40:42.816983+00:00",
+  "train_samples": 680,
+  "test_samples": 170,
   "features": [
     "active_users",
     "cpu_utilization_pct",
@@ -27,12 +27,12 @@
   "target": "daily_cost_usd",
   "target_unit": "USD / Day",
   "data_version": {
-    "data_version": "data-v1.0",
-    "version_number": 1,
+    "data_version": "data-v4.0",
+    "version_number": 4,
     "project_id": "cloud_cost",
-    "sha256_hash": "a755a975cbc2658535232bc35f1e416e7f13f914875541dcb85e13c1c6594a17",
-    "sha256_short": "a755a975cbc2",
-    "row_count": 800,
+    "sha256_hash": "f49ce41b13dbbbfb31affbfda50c599d518adde35ef4e37e7b7a8aa23e6b2cad",
+    "sha256_short": "f49ce41b13db",
+    "row_count": 850,
     "feature_count": 5,
     "features": [
       "active_users",
@@ -43,91 +43,91 @@
     ],
     "target": "daily_cost_usd",
     "feature_means": {
-      "active_users": 1200.293,
-      "cpu_utilization_pct": 57.712,
-      "memory_gb": 31.415,
-      "network_out_gb": 113.454,
-      "storage_iops": 2194.204
+      "active_users": 1448.562,
+      "cpu_utilization_pct": 65.083,
+      "memory_gb": 38.316,
+      "network_out_gb": 137.208,
+      "storage_iops": 2631.742
     },
     "trigger_reason": "initial_dataset_version",
     "dvc_tracked": true,
     "storage_tier": "DVC Local Cache + Cloudflare R2",
-    "created_at_utc": "2026-11-17T19:13:10.400425+00:00"
+    "created_at_utc": "2026-11-17T21:42:22.548001+00:00"
   },
-  "artifact_path": "models/registry/cloud_cost_v2.joblib",
+  "artifact_path": "models/registry/cloud_cost_v5.joblib",
   "metrics": {
-    "rmse": 7.6207,
-    "mae": 5.5225,
-    "r2": 0.9227,
-    "mape_pct": 2.666
+    "rmse": 8.0552,
+    "mae": 5.6448,
+    "r2": 0.9841,
+    "mape_pct": 2.476
   },
   "dynamic_metrics": {
-    "model_name": "GradientBoosting",
-    "rmse": 7.6207,
-    "mae": 5.5225,
-    "r2": 0.9227
+    "model_name": "LinearRegression",
+    "rmse": 8.0552,
+    "mae": 5.6448,
+    "r2": 0.9841
   },
   "ensemble_metrics": {
     "model_name": "VotingEnsemble",
-    "rmse": 8.3686,
-    "mae": 6.0852,
-    "r2": 0.9068
+    "rmse": 10.2649,
+    "mae": 7.8326,
+    "r2": 0.9743
   },
   "leaderboard": [
+    {
+      "model_name": "LinearRegression",
+      "model_type": "Single (Dynamic)",
+      "description": "Simple linear equation (y = w\u00b7x + b) over standardized features \u2014 fast & easy to interpret.",
+      "run_id": "9d4f6ce5c821456cb00bb148e21a3b03",
+      "rmse": 8.0552,
+      "mae": 5.6448,
+      "r2": 0.9841,
+      "mape_pct": 2.476,
+      "train_duration_sec": 0.0044
+    },
     {
       "model_name": "GradientBoosting",
       "model_type": "Single (Dynamic)",
       "description": "Sequential small trees where each tree corrects the previous tree's residual error.",
-      "run_id": "ba4fbff1bdc249c6ab79c65c7b4740a6",
-      "rmse": 7.6207,
-      "mae": 5.5225,
-      "r2": 0.9227,
-      "mape_pct": 2.666,
-      "train_duration_sec": 0.0507
+      "run_id": "be97d7f52cf44e91bb44ec40804184e6",
+      "rmse": 9.8983,
+      "mae": 7.4312,
+      "r2": 0.9761,
+      "mape_pct": 3.029,
+      "train_duration_sec": 0.051
     },
     {
       "model_name": "VotingEnsemble",
       "model_type": "Ensemble",
       "description": "Ensemble combining LinearRegression + DecisionTree + RandomForest + GradientBoosting.",
-      "run_id": "dde7c46f99594e60bbd15d4b0af90d1f",
-      "rmse": 8.3686,
-      "mae": 6.0852,
-      "r2": 0.9068,
-      "mape_pct": 2.912,
-      "train_duration_sec": 0.0958
-    },
-    {
-      "model_name": "LinearRegression",
-      "model_type": "Single (Dynamic)",
-      "description": "Simple linear equation (y = w\u00b7x + b) over standardized features \u2014 fast & easy to interpret.",
-      "run_id": "49827de73ded4c8ab6a665cd8ad4a842",
-      "rmse": 8.5425,
-      "mae": 5.9651,
-      "r2": 0.9029,
-      "mape_pct": 2.948,
-      "train_duration_sec": 0.0054
+      "run_id": "bd5c3beaf08d4aedb20b75aa1304af4a",
+      "rmse": 10.2649,
+      "mae": 7.8326,
+      "r2": 0.9743,
+      "mape_pct": 3.307,
+      "train_duration_sec": 0.091
     },
     {
       "model_name": "RandomForest",
       "model_type": "Single (Dynamic)",
       "description": "Bagging collection of decision trees averaging independent predictions.",
-      "run_id": "58486ecdd88743c3a832bb3e958e9a60",
-      "rmse": 9.3631,
-      "mae": 6.7606,
-      "r2": 0.8834,
-      "mape_pct": 3.24,
-      "train_duration_sec": 0.0343
+      "run_id": "959f495b06424f568be3eb1e78ef949f",
+      "rmse": 11.8758,
+      "mae": 8.9559,
+      "r2": 0.9655,
+      "mape_pct": 3.821,
+      "train_duration_sec": 0.0354
     },
     {
       "model_name": "DecisionTree",
       "model_type": "Single (Dynamic)",
       "description": "Single flowchart-like tree of if-else feature splits (max_depth=6).",
-      "run_id": "6bee6c4115ad4426a4837695ffaf2ad1",
-      "rmse": 15.4923,
-      "mae": 12.0286,
-      "r2": 0.6807,
-      "mape_pct": 5.775,
-      "train_duration_sec": 0.0045
+      "run_id": "2276e21b6fec44cb887a76cd93f53f44",
+      "rmse": 21.5971,
+      "mae": 16.2603,
+      "r2": 0.886,
+      "mape_pct": 6.827,
+      "train_duration_sec": 0.0039
     }
   ]
 }

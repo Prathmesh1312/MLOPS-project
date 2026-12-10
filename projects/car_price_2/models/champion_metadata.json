@@ -1,0 +1,130 @@
+{
+  "registry_id": "car_price_2:v1.0",
+  "project_id": "car_price_2",
+  "project_name": "Used Car Price Predictor",
+  "domain": "Custom ML Project",
+  "model_name": "GradientBoosting",
+  "dynamic_best_model": "GradientBoosting",
+  "ensemble_model": "VotingEnsemble",
+  "registered_model_name": "car_price_2_PlugAndPlayRegressor",
+  "version": "v1.0",
+  "version_number": 1,
+  "stage": "Production",
+  "mlflow_run_id": "c550a74a925a46278a9b569139fa2d3d",
+  "experiment_name": "PlugAndPlay-Cloud-MLOps-Registry-car_price_2",
+  "promoted": true,
+  "trigger_reason": "new_project_pipeline_init",
+  "trained_at_utc": "2026-11-18T06:21:35.955933+00:00",
+  "train_samples": 640,
+  "test_samples": 160,
+  "features": [
+    "engine_hp",
+    "mileage_km_k",
+    "car_age_years",
+    "fuel_efficiency_kmpl"
+  ],
+  "target": "resale_price_k",
+  "target_unit": "$1,000 USD",
+  "data_version": {
+    "data_version": "data-v1.0",
+    "version_number": 1,
+    "project_id": "car_price_2",
+    "sha256_hash": "68834a392be8b8c03f41c618bfd2529ba2157e73cf32ce7c106632c238b68e29",
+    "sha256_short": "68834a392be8",
+    "row_count": 800,
+    "feature_count": 4,
+    "features": [
+      "engine_hp",
+      "mileage_km_k",
+      "car_age_years",
+      "fuel_efficiency_kmpl"
+    ],
+    "target": "resale_price_k",
+    "feature_means": {
+      "engine_hp": 50.013,
+      "mileage_km_k": 59.695,
+      "car_age_years": 69.123,
+      "fuel_efficiency_kmpl": 79.338
+    },
+    "trigger_reason": "initial_dataset_version",
+    "dvc_tracked": true,
+    "storage_tier": "DVC Local Cache + Cloudflare R2",
+    "created_at_utc": "2026-11-18T06:21:34.673912+00:00"
+  },
+  "artifact_path": "models/registry/car_price_2_v1.joblib",
+  "metrics": {
+    "rmse": 16.2244,
+    "mae": 12.2301,
+    "r2": 0.923,
+    "mape_pct": 313.577
+  },
+  "dynamic_metrics": {
+    "model_name": "GradientBoosting",
+    "rmse": 16.2244,
+    "mae": 12.2301,
+    "r2": 0.923
+  },
+  "ensemble_metrics": {
+    "model_name": "VotingEnsemble",
+    "rmse": 17.4316,
+    "mae": 13.0862,
+    "r2": 0.9111
+  },
+  "leaderboard": [
+    {
+      "model_name": "GradientBoosting",
+      "model_type": "Single (Dynamic)",
+      "description": "Sequential small trees where each tree corrects the previous tree's residual error.",
+      "run_id": "c550a74a925a46278a9b569139fa2d3d",
+      "rmse": 16.2244,
+      "mae": 12.2301,
+      "r2": 0.923,
+      "mape_pct": 313.577,
+      "train_duration_sec": 0.0772
+    },
+    {
+      "model_name": "VotingEnsemble",
+      "model_type": "Ensemble",
+      "description": "Ensemble combining LinearRegression + DecisionTree + RandomForest + GradientBoosting.",
+      "run_id": "85812a0bab1b4eb8be4084b594898e22",
+      "rmse": 17.4316,
+      "mae": 13.0862,
+      "r2": 0.9111,
+      "mape_pct": 338.294,
+      "train_duration_sec": 0.074
+    },
+    {
+      "model_name": "LinearRegression",
+      "model_type": "Single (Dynamic)",
+      "description": "Simple linear equation (y = w\u00b7x + b) over standardized features \u2014 fast & easy to interpret.",
+      "run_id": "e56573d893a5471ea7f690d3b06727cb",
+      "rmse": 19.3642,
+      "mae": 14.9167,
+      "r2": 0.8902,
+      "mape_pct": 594.305,
+      "train_duration_sec": 0.2966
+    },
+    {
+      "model_name": "RandomForest",
+      "model_type": "Single (Dynamic)",
+      "description": "Bagging collection of decision trees averaging independent predictions.",
+      "run_id": "3fb47f3133d5461fb258a6afc7bbc79c",
+      "rmse": 20.1214,
+      "mae": 14.4981,
+      "r2": 0.8815,
+      "mape_pct": 323.633,
+      "train_duration_sec": 0.0333
+    },
+    {
+      "model_name": "DecisionTree",
+      "model_type": "Single (Dynamic)",
+      "description": "Single flowchart-like tree of if-else feature splits (max_depth=6).",
+      "run_id": "c860006f74c5440caf016775900a0ade",
+      "rmse": 29.4414,
+      "mae": 21.6179,
+      "r2": 0.7463,
+      "mape_pct": 319.361,
+      "train_duration_sec": 0.0097
+    }
+  ]
+}

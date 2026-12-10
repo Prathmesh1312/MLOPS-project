@@ -726,5 +726,33 @@
     "dvc_tracked": true,
     "storage_tier": "DVC Local Cache + Cloudflare R2",
     "created_at_utc": "2026-11-17T20:22:46.502765+00:00"
+  },
+  {
+    "data_version": "data-v27.0",
+    "version_number": 27,
+    "project_id": "house_price",
+    "sha256_hash": "d9211cc27d6916b6fcacd70c6d068cb5003f7b40d2714878f6d91764377ad86d",
+    "sha256_short": "d9211cc27d69",
+    "row_count": 860,
+    "feature_count": 5,
+    "features": [
+      "area_sqft",
+      "bedrooms",
+      "bathrooms",
+      "age_years",
+      "distance_city_km"
+    ],
+    "target": "price_usd_k",
+    "feature_means": {
+      "area_sqft": 2089.517,
+      "bedrooms": 3.795,
+      "bathrooms": 2.617,
+      "age_years": 15.069,
+      "distance_city_km": 10.407
+    },
+    "trigger_reason": "initial_dataset_version",
+    "dvc_tracked": true,
+    "storage_tier": "DVC Local Cache + Cloudflare R2",
+    "created_at_utc": "2026-12-10T10:40:43.609131+00:00"
   }
 ]

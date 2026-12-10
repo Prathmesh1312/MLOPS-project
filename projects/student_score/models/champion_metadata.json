@@ -1,5 +1,5 @@
 {
-  "registry_id": "student_score:v2.0",
+  "registry_id": "student_score:v3.0",
   "project_id": "student_score",
   "project_name": "Student Exam Score Prediction",
   "domain": "Education Analytics",
@@ -7,14 +7,14 @@
   "dynamic_best_model": "GradientBoosting",
   "ensemble_model": "VotingEnsemble",
   "registered_model_name": "student_score_PlugAndPlayRegressor",
-  "version": "v2.0",
-  "version_number": 2,
+  "version": "v3.0",
+  "version_number": 3,
   "stage": "Production",
-  "mlflow_run_id": "0c10efa57781435c933093e14acce716",
+  "mlflow_run_id": "fd7a0439b9564a10b849ea85ee8a9058",
   "experiment_name": "PlugAndPlay-Cloud-MLOps-Registry-student_score",
   "promoted": true,
   "trigger_reason": "initial_project_bootstrap",
-  "trained_at_utc": "2026-11-17T19:24:29.822133+00:00",
+  "trained_at_utc": "2026-12-10T10:40:42.477037+00:00",
   "train_samples": 640,
   "test_samples": 160,
   "features": [
@@ -54,7 +54,7 @@
     "storage_tier": "DVC Local Cache + Cloudflare R2",
     "created_at_utc": "2026-11-17T19:13:10.091274+00:00"
   },
-  "artifact_path": "models/registry/student_score_v2.joblib",
+  "artifact_path": "models/registry/student_score_v3.joblib",
   "metrics": {
     "rmse": 2.4173,
     "mae": 1.7272,
@@ -78,56 +78,56 @@
       "model_name": "GradientBoosting",
       "model_type": "Single (Dynamic)",
       "description": "Sequential small trees where each tree corrects the previous tree's residual error.",
-      "run_id": "0c10efa57781435c933093e14acce716",
+      "run_id": "fd7a0439b9564a10b849ea85ee8a9058",
       "rmse": 2.4173,
       "mae": 1.7272,
       "r2": 0.8796,
       "mape_pct": 1.9,
-      "train_duration_sec": 0.0527
+      "train_duration_sec": 0.0482
     },
     {
       "model_name": "VotingEnsemble",
       "model_type": "Ensemble",
       "description": "Ensemble combining LinearRegression + DecisionTree + RandomForest + GradientBoosting.",
-      "run_id": "74ff4d74222e4109b97c85b5cd2d37e7",
+      "run_id": "b2acd8646b2348ddb331ededed531a12",
       "rmse": 2.5631,
       "mae": 1.8814,
       "r2": 0.8646,
       "mape_pct": 2.077,
-      "train_duration_sec": 0.0798
+      "train_duration_sec": 0.0826
     },
     {
       "model_name": "RandomForest",
       "model_type": "Single (Dynamic)",
       "description": "Bagging collection of decision trees averaging independent predictions.",
-      "run_id": "760cecfb44af428daf8c3487f43c0aa7",
+      "run_id": "b111622bd4834bc4b42a894547585a9f",
       "rmse": 2.6281,
       "mae": 1.8422,
       "r2": 0.8577,
       "mape_pct": 2.042,
-      "train_duration_sec": 0.0338
+      "train_duration_sec": 0.0365
     },
     {
       "model_name": "DecisionTree",
       "model_type": "Single (Dynamic)",
       "description": "Single flowchart-like tree of if-else feature splits (max_depth=6).",
-      "run_id": "2866801db5d54079958c5c586304a97c",
+      "run_id": "c67b6ac6556a414191e0ce9446a08c11",
       "rmse": 3.5028,
       "mae": 2.5465,
       "r2": 0.7472,
       "mape_pct": 2.815,
-      "train_duration_sec": 0.0047
+      "train_duration_sec": 0.0055
     },
     {
       "model_name": "LinearRegression",
       "model_type": "Single (Dynamic)",
       "description": "Simple linear equation (y = w\u00b7x + b) over standardized features \u2014 fast & easy to interpret.",
-      "run_id": "25f0406319c14b65bd02d848cddbe8d4",
+      "run_id": "27320d36cf734bf7b5886d80403a70f5",
       "rmse": 4.1612,
       "mae": 3.2725,
       "r2": 0.6432,
       "mape_pct": 3.571,
-      "train_duration_sec": 0.0052
+      "train_duration_sec": 0.0048
     }
   ]
 }
