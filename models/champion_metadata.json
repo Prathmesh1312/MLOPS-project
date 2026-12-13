@@ -1,22 +1,22 @@
 {
-  "registry_id": "house_price:v21.0",
+  "registry_id": "house_price:v24.0",
   "project_id": "house_price",
   "project_name": "House Price Prediction",
   "domain": "Real Estate Valuation",
-  "model_name": "GradientBoosting",
-  "dynamic_best_model": "GradientBoosting",
+  "model_name": "LinearRegression",
+  "dynamic_best_model": "LinearRegression",
   "ensemble_model": "VotingEnsemble",
   "registered_model_name": "house_price_PlugAndPlayRegressor",
-  "version": "v21.0",
-  "version_number": 21,
+  "version": "v24.0",
+  "version_number": 24,
   "stage": "Production",
-  "mlflow_run_id": "16570996d10e4650a20001c518bbb35f",
+  "mlflow_run_id": "553900c0ed5b4c5ea75c8133eecb2219",
   "experiment_name": "PlugAndPlay-Cloud-MLOps-Registry-house_price",
   "promoted": true,
-  "trigger_reason": "ct_webhook_drift_retrain",
-  "trained_at_utc": "2026-12-10T10:40:43.963380+00:00",
-  "train_samples": 688,
-  "test_samples": 172,
+  "trigger_reason": "pytest_unit_verification",
+  "trained_at_utc": "2026-12-13T15:22:29.059064+00:00",
+  "train_samples": 240,
+  "test_samples": 60,
   "features": [
     "area_sqft",
     "bedrooms",
@@ -27,12 +27,12 @@
   "target": "price_usd_k",
   "target_unit": "$1,000 USD",
   "data_version": {
-    "data_version": "data-v27.0",
-    "version_number": 27,
+    "data_version": "data-v29.0",
+    "version_number": 29,
     "project_id": "house_price",
-    "sha256_hash": "d9211cc27d6916b6fcacd70c6d068cb5003f7b40d2714878f6d91764377ad86d",
-    "sha256_short": "d9211cc27d69",
-    "row_count": 860,
+    "sha256_hash": "977ab6012b0ba882d816390b234606d969634d9ed99d235b9692829c24266bd5",
+    "sha256_short": "977ab6012b0b",
+    "row_count": 300,
     "feature_count": 5,
     "features": [
       "area_sqft",
@@ -43,91 +43,91 @@
     ],
     "target": "price_usd_k",
     "feature_means": {
-      "area_sqft": 2089.517,
-      "bedrooms": 3.795,
-      "bathrooms": 2.617,
-      "age_years": 15.069,
-      "distance_city_km": 10.407
+      "area_sqft": 1773.302,
+      "bedrooms": 3.223,
+      "bathrooms": 2.21,
+      "age_years": 18.526,
+      "distance_city_km": 11.633
     },
-    "trigger_reason": "initial_dataset_version",
+    "trigger_reason": "pytest_unit_verification",
     "dvc_tracked": true,
     "storage_tier": "DVC Local Cache + Cloudflare R2",
-    "created_at_utc": "2026-12-10T10:40:43.609131+00:00"
+    "created_at_utc": "2026-12-13T15:22:28.582255+00:00"
   },
-  "artifact_path": "models/registry/house_price_v21.joblib",
+  "artifact_path": "models/registry/house_price_v24.joblib",
   "metrics": {
-    "rmse": 16.9854,
-    "mae": 12.5164,
-    "r2": 0.9867,
-    "mape_pct": 2.949
+    "rmse": 18.8726,
+    "mae": 12.9093,
+    "r2": 0.9325,
+    "mape_pct": 3.605
   },
   "dynamic_metrics": {
-    "model_name": "GradientBoosting",
-    "rmse": 16.9854,
-    "mae": 12.5164,
-    "r2": 0.9867
+    "model_name": "LinearRegression",
+    "rmse": 18.8726,
+    "mae": 12.9093,
+    "r2": 0.9325
   },
   "ensemble_metrics": {
     "model_name": "VotingEnsemble",
-    "rmse": 17.0495,
-    "mae": 12.7,
-    "r2": 0.9866
+    "rmse": 25.4027,
+    "mae": 16.2932,
+    "r2": 0.8777
   },
   "leaderboard": [
     {
-      "model_name": "GradientBoosting",
+      "model_name": "LinearRegression",
       "model_type": "Single (Dynamic)",
-      "description": "Sequential small trees where each tree corrects the previous tree's residual error.",
-      "run_id": "16570996d10e4650a20001c518bbb35f",
-      "rmse": 16.9854,
-      "mae": 12.5164,
-      "r2": 0.9867,
-      "mape_pct": 2.949,
-      "train_duration_sec": 0.0502
+      "description": "Simple linear equation (y = w\u00b7x + b) over standardized features \u2014 fast & easy to interpret.",
+      "run_id": "553900c0ed5b4c5ea75c8133eecb2219",
+      "rmse": 18.8726,
+      "mae": 12.9093,
+      "r2": 0.9325,
+      "mape_pct": 3.605,
+      "train_duration_sec": 0.0103
     },
     {
       "model_name": "VotingEnsemble",
       "model_type": "Ensemble",
       "description": "Ensemble combining LinearRegression + DecisionTree + RandomForest + GradientBoosting.",
-      "run_id": "dc452f9109314b4481789ac90d081bbc",
-      "rmse": 17.0495,
-      "mae": 12.7,
-      "r2": 0.9866,
-      "mape_pct": 3.098,
-      "train_duration_sec": 0.1096
+      "run_id": "ff4e763e6e4e494ebd17bf6897f996ce",
+      "rmse": 25.4027,
+      "mae": 16.2932,
+      "r2": 0.8777,
+      "mape_pct": 4.373,
+      "train_duration_sec": 0.1433
     },
     {
-      "model_name": "LinearRegression",
+      "model_name": "GradientBoosting",
       "model_type": "Single (Dynamic)",
-      "description": "Simple linear equation (y = w\u00b7x + b) over standardized features \u2014 fast & easy to interpret.",
-      "run_id": "83fe692fdfc1478086217b4f612bd4fd",
-      "rmse": 20.4111,
-      "mae": 13.6985,
-      "r2": 0.9808,
-      "mape_pct": 3.514,
-      "train_duration_sec": 0.0048
+      "description": "Sequential small trees where each tree corrects the previous tree's residual error.",
+      "run_id": "b7a7b96cfa71432daf5dc70aa9a1e9b7",
+      "rmse": 27.6188,
+      "mae": 18.2355,
+      "r2": 0.8554,
+      "mape_pct": 4.902,
+      "train_duration_sec": 0.0532
     },
     {
       "model_name": "RandomForest",
       "model_type": "Single (Dynamic)",
       "description": "Bagging collection of decision trees averaging independent predictions.",
-      "run_id": "1bc251e3a237472a8edc8f4220ac3369",
-      "rmse": 20.5627,
-      "mae": 15.4569,
-      "r2": 0.9806,
-      "mape_pct": 3.77,
-      "train_duration_sec": 0.0463
+      "run_id": "df42ea10ba4a47bb975154e10f951b4a",
+      "rmse": 29.031,
+      "mae": 18.7943,
+      "r2": 0.8403,
+      "mape_pct": 5.083,
+      "train_duration_sec": 0.0944
     },
     {
       "model_name": "DecisionTree",
       "model_type": "Single (Dynamic)",
       "description": "Single flowchart-like tree of if-else feature splits (max_depth=6).",
-      "run_id": "8b3c76a57f7349cfb8b892cc16a0b300",
-      "rmse": 31.4177,
-      "mae": 24.3269,
-      "r2": 0.9546,
-      "mape_pct": 5.97,
-      "train_duration_sec": 0.0057
+      "run_id": "35375021b6db4664a71cb2c79545c257",
+      "rmse": 37.4288,
+      "mae": 27.52,
+      "r2": 0.7345,
+      "mape_pct": 7.748,
+      "train_duration_sec": 0.0097
     }
   ]
 }
