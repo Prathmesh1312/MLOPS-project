@@ -1,5 +1,5 @@
 {
-  "registry_id": "house_price:v24.0",
+  "registry_id": "house_price:v27.0",
   "project_id": "house_price",
   "project_name": "House Price Prediction",
   "domain": "Real Estate Valuation",
@@ -7,14 +7,14 @@
   "dynamic_best_model": "LinearRegression",
   "ensemble_model": "VotingEnsemble",
   "registered_model_name": "house_price_PlugAndPlayRegressor",
-  "version": "v24.0",
-  "version_number": 24,
+  "version": "v27.0",
+  "version_number": 27,
   "stage": "Production",
-  "mlflow_run_id": "553900c0ed5b4c5ea75c8133eecb2219",
+  "mlflow_run_id": "0156cd663b1f43959df31ed231c92ca6",
   "experiment_name": "PlugAndPlay-Cloud-MLOps-Registry-house_price",
   "promoted": true,
   "trigger_reason": "pytest_unit_verification",
-  "trained_at_utc": "2026-12-13T15:22:29.059064+00:00",
+  "trained_at_utc": "2026-12-20T07:29:35.609701+00:00",
   "train_samples": 240,
   "test_samples": 60,
   "features": [
@@ -52,9 +52,9 @@
     "trigger_reason": "pytest_unit_verification",
     "dvc_tracked": true,
     "storage_tier": "DVC Local Cache + Cloudflare R2",
-    "created_at_utc": "2026-12-13T15:22:28.582255+00:00"
+    "created_at_utc": "2026-12-20T07:29:35.256883+00:00"
   },
-  "artifact_path": "models/registry/house_price_v24.joblib",
+  "artifact_path": "models/registry/house_price_v27.joblib",
   "metrics": {
     "rmse": 18.8726,
     "mae": 12.9093,
@@ -78,56 +78,56 @@
       "model_name": "LinearRegression",
       "model_type": "Single (Dynamic)",
       "description": "Simple linear equation (y = w\u00b7x + b) over standardized features \u2014 fast & easy to interpret.",
-      "run_id": "553900c0ed5b4c5ea75c8133eecb2219",
+      "run_id": "0156cd663b1f43959df31ed231c92ca6",
       "rmse": 18.8726,
       "mae": 12.9093,
       "r2": 0.9325,
       "mape_pct": 3.605,
-      "train_duration_sec": 0.0103
+      "train_duration_sec": 0.0079
     },
     {
       "model_name": "VotingEnsemble",
       "model_type": "Ensemble",
       "description": "Ensemble combining LinearRegression + DecisionTree + RandomForest + GradientBoosting.",
-      "run_id": "ff4e763e6e4e494ebd17bf6897f996ce",
+      "run_id": "05c8d6042e834b86b9288d81a026b494",
       "rmse": 25.4027,
       "mae": 16.2932,
       "r2": 0.8777,
       "mape_pct": 4.373,
-      "train_duration_sec": 0.1433
+      "train_duration_sec": 0.1143
     },
     {
       "model_name": "GradientBoosting",
       "model_type": "Single (Dynamic)",
       "description": "Sequential small trees where each tree corrects the previous tree's residual error.",
-      "run_id": "b7a7b96cfa71432daf5dc70aa9a1e9b7",
+      "run_id": "b388accc46504cd0a43621e51e75ecaa",
       "rmse": 27.6188,
       "mae": 18.2355,
       "r2": 0.8554,
       "mape_pct": 4.902,
-      "train_duration_sec": 0.0532
+      "train_duration_sec": 0.0421
     },
     {
       "model_name": "RandomForest",
       "model_type": "Single (Dynamic)",
       "description": "Bagging collection of decision trees averaging independent predictions.",
-      "run_id": "df42ea10ba4a47bb975154e10f951b4a",
+      "run_id": "981aa66685a44febbef34d2a216f0356",
       "rmse": 29.031,
       "mae": 18.7943,
       "r2": 0.8403,
       "mape_pct": 5.083,
-      "train_duration_sec": 0.0944
+      "train_duration_sec": 0.0712
     },
     {
       "model_name": "DecisionTree",
       "model_type": "Single (Dynamic)",
       "description": "Single flowchart-like tree of if-else feature splits (max_depth=6).",
-      "run_id": "35375021b6db4664a71cb2c79545c257",
+      "run_id": "10a2cca4d6bb480496c853574cbeec12",
       "rmse": 37.4288,
       "mae": 27.52,
       "r2": 0.7345,
       "mape_pct": 7.748,
-      "train_duration_sec": 0.0097
+      "train_duration_sec": 0.0064
     }
   ]
 }
